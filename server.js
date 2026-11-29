@@ -81,6 +81,9 @@ app.delete("/api/v1/patients/:id",(req,res)=>{
     
     res.status(200).json({message:"Patient deleted successfully"});
 });
+app.get("/", (req, res) => {
+    res.status(200).json({ message: "Express Middleware API is running", endpoints: ["/api/v1/patients"] });
+});
 //5.Error handling middleware
 app.use((err,req,res,next)=>{
     console.error(err.stack);
